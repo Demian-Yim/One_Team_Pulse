@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Team Pulse 2026 - 관리자 콘솔</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyDF6W91dwIR5I8Te0e9DEduGn8uw0YwgSQ",
+    authDomain: "one-team-pulse-2026.firebaseapp.com",
+    databaseURL: "https://one-team-pulse-2026-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "one-team-pulse-2026",
+    storageBucket: "one-team-pulse-2026.firebasestorage.app",
+    messagingSenderId: "722178709688",
+    appId: "1:722178709688:web:12210aa5873a3c1cef7c4d",
+    measurementId: "G-E7QNSQ6ETV"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { 
+            font-family: 'Noto Sans KR', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        /* 라이트 모드 - 세련된 뉴트럴 톤 */
+        :root {
+            --primary: #4A5568;
+            --primary-light: #718096;
+            --accent-1: #667EEA;
+            --accent-2: #48BB78;
+            --accent-3: #ED8936;
+            --accent-4: #9F7AEA;
+            
+            --team-1: #FC8181;
+            --team-2: #667EEA;
+            --team-3: #48BB78;
+            --team-4: #9F7AEA;
+            
+            --text-primary: #2D3748;
+            --text-secondary: #4A5568;
+            --text-muted: #718096;
+            
+            --bg-primary: #FFFFFF;
+            --bg-secondary: #F7FAFC;
+            --bg-tertiary: #EDF2F7;
+            --border-color: #E2E8F0;
+            
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.07);
+            --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* 다크 모드 - 세련된 다크 뉴트럴 */
+        .dark-mode {
+            --primary: #CBD5E0;
+            --primary-light: #A0AEC0;
+            --accent-1: #667EEA;
+            --accent-2: #48BB78;
+            --accent-3: #ED8936;
+            --accent-4: #9F7AEA;
+            
+            --team-1: #FC8181;
+            --team-2: #667EEA;
+            --team-3: #48BB78;
+            --team-4: #9F7AEA;
+            
+            --text-primary: #F7FAFC;
+            --text-secondary: #E2E8F0;
+            --text-muted: #A0AEC0;
+            
+            --bg-primary: #1A202C;
+            --bg-secondary: #2D3748;
+            --bg-tertiary: #374151;
+            --border-color: #4A5568;
+            
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.2);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.3);
+            --shadow-lg: 0 10px 15px rgba(0,0,0,0.4);
+        }
+        
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+        
+        .card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            box-shadow: var(--shadow-md);
+        }
+        
+        .team-fire { background: linear-gradient(135deg, #FC8181, #F56565); }
+        .team-water { background: linear-gradient(135deg, #667EEA, #5A67D8); }
+        .team-earth { background: linear-gradient(135deg, #48BB78, #38A169); }
+        .team-air { background: linear-gradient(135deg, #9F7AEA, #805AD5); }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            font-size: 14px;
+        }
+        
+        .btn:hover { 
+            transform: translateY(-1px); 
+            box-shadow: var(--shadow-md);
+        }
+        .btn:active { 
+            transform: translateY(0); 
+        }
+        
+        .score-bar {
+            height: 36px;
+            border-radius: 18px;
+            overflow: hidden;
+            background: var(--bg-tertiary);
+            position: relative;
+        }
+        
+        .score-fill {
+            height: 100%;
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 15px;
+            color: white;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal.active { display: flex; }
+        
+        .modal-content {
+            background: var(--bg-primary);
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            animation: slideIn 0.3s ease;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        @keyframes slideIn {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .tutorial-step {
+            background: var(--bg-secondary);
+            padding: 16px;
+            border-radius: 10px;
+            margin: 12px 0;
+            border-left: 3px solid var(--accent-1);
+        }
+        
+        .process-step {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            margin: 8px 0;
+            border: 1px solid var(--border-color);
+        }
+        
+        .step-number {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--accent-1);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            padding: 24px;
+            text-align: center;
+            border-radius: 12px;
+            margin-top: 30px;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .mission-card {
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .mission-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+        
+        .mission-card:hover::before {
+            transform: translateX(100%);
+        }
+        
+        .mission-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+
+<!-- 튜토리얼 모달 -->
+<div id="tutorialModal" class="modal active">
+    <div class="modal-content">
+        <h2 style="font-size: 26px; font-weight: 800; margin-bottom: 8px; color: var(--primary);">
+            🎯 관리자 콘솔 사용 가이드
+        </h2>
+        <p style="color: var(--text-muted); margin-bottom: 24px; font-size: 14px;">
+            희림건축 신입사원 OT를 성공적으로 진행하세요
+        </p>
+        
+        <div class="tutorial-step">
+            <h3 style="font-weight: 700; margin-bottom: 8px; color: var(--text-primary);">1단계: 이벤트 준비</h3>
+            <p style="color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
+                • 프로젝터에 "프로젝터 화면" 띄우기<br>
+                • 참가자들에게 QR 코드 스캔하게 하기<br>
+                • 팀 구성 확인하기
+            </p>
+        </div>
+        
+        <div class="tutorial-step">
+            <h3 style="font-weight: 700; margin-bottom: 8px; color: var(--text-primary);">2단계: 미션 진행</h3>
+            <p style="color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
+                • 미션 카드 클릭 → 큐시트 확인<br>
+                • [미션 시작] 버튼으로 참가자에게 전송<br>
+                • 타이머 자동 시작
+            </p>
+        </div>
+        
+        <div class="tutorial-step">
+            <h3 style="font-weight: 700; margin-bottom: 8px; color: var(--text-primary);">3단계: 점수 관리</h3>
+            <p style="color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
+                • 완료 팀마다 [+] 버튼 클릭<br>
+                • 보너스는 [+20] 버튼<br>
+                • 실시간으로 모든 화면 업데이트
+            </p>
+        </div>
+        
+        <div class="tutorial-step">
+            <h3 style="font-weight: 700; margin-bottom: 8px; color: var(--text-primary);">4단계: 마무리</h3>
+            <p style="color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
+                • 최종 순위 확인<br>
+                • [결과 리포트] 버튼으로 PDF 저장<br>
+                • 우승팀 시상식 진행
+            </p>
+        </div>
+        
+        <button class="btn" style="width: 100%; margin-top: 24px; background: var(--accent-1); color: white; padding: 14px;" onclick="closeTutorial()">
+            시작하기 🚀
+        </button>
+    </div>
+</div>
+
+<!-- 로그인 모달 -->
+<div id="loginModal" class="modal">
+    <div class="modal-content" style="max-width: 400px;">
+        <h2 style="font-size: 22px; font-weight: 800; margin-bottom: 20px; text-align: center; color: var(--text-primary);">
+            🔐 관리자 로그인
+        </h2>
+        <input type="password" id="passwordInput" placeholder="비밀번호 입력" 
+               style="width: 100%; padding: 14px; border-radius: 8px; border: 1px solid var(--border-color); 
+                      background: var(--bg-secondary); color: var(--text-primary); font-size: 15px; margin-bottom: 16px;">
+        <button class="btn" style="width: 100%; background: var(--accent-1); color: white; padding: 14px;" onclick="login()">
+            로그인
+        </button>
+        <p style="margin-top: 16px; text-align: center; font-size: 13px; color: var(--text-muted);">
+            비밀번호: demian2026
+        </p>
+    </div>
+</div>
+
+<!-- 메인 컨테이너 -->
+<div id="mainApp" style="display: none; max-width: 1400px; margin: 0 auto; padding: 20px;">
+    
+    <!-- 헤더 -->
+    <div class="card" style="margin-bottom: 24px;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div>
+                <h1 style="font-size: 32px; font-weight: 800; margin-bottom: 6px; color: var(--text-primary); letter-spacing: -0.5px;">
+                    One Team Pulse 2026
+                </h1>
+                <p style="font-size: 16px; font-weight: 600; color: var(--accent-1); margin-bottom: 6px;">
+                    원팀 펄스 - 희림건축 신입사원 OT
+                </p>
+                <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 8px;">
+                    "신입사원의 첫 심장박동, 함께 뛰는 하나의 팀" 💙
+                </p>
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    <span class="tag">📍 희림건축 본사</span>
+                    <span class="tag">📅 2025년 11월 18일</span>
+                </div>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button class="btn" style="background: var(--bg-tertiary); color: var(--text-primary);" onclick="showTutorial()">
+                    📚 가이드
+                </button>
+                <button class="btn" style="background: var(--primary); color: white;" onclick="toggleDarkMode()">
+                    <span id="modeIcon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 사용 프로세스 -->
+    <div class="card" style="margin-bottom: 24px;">
+        <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">
+            ⚡ 빠른 시작 프로세스
+        </h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <div>
+                    <strong style="color: var(--text-primary); font-size: 14px;">미션 선택</strong>
+                    <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">아래 미션 카드 클릭</p>
+                </div>
+            </div>
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <div>
+                    <strong style="color: var(--text-primary); font-size: 14px;">큐시트 확인</strong>
+                    <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">진행 멘트 읽기</p>
+                </div>
+            </div>
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <div>
+                    <strong style="color: var(--text-primary); font-size: 14px;">미션 시작</strong>
+                    <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">참가자에게 전송</p>
+                </div>
+            </div>
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <div>
+                    <strong style="color: var(--text-primary); font-size: 14px;">점수 부여</strong>
+                    <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">[+] 버튼 클릭</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 컨트롤 영역 -->
+    <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 24px;">
+        
+        <!-- 왼쪽: 팀 점수판 -->
+        <div>
+            <div class="card">
+                <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">
+                    🏆 실시간 점수판
+                </h3>
+                
+                <div id="scoreBoard">
+                    <!-- Foundation팀 -->
+                    <div style="margin-bottom: 16px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                            <span style="font-weight: 700; font-size: 15px; color: var(--text-primary);">🔥 Foundation팀</span>
+                            <span style="font-weight: 800; font-size: 17px; color: var(--team-1);" id="score-foundation">0점</span>
+                        </div>
+                        <div class="score-bar">
+                            <div class="score-fill team-fire" id="bar-foundation" style="width: 0%;">0점</div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px;">
+                            <button class="btn" style="background: var(--team-1); color: white;" onclick="addScore('foundation', 100)">+100</button>
+                            <button class="btn" style="background: #FEB2B2; color: var(--team-1);" onclick="addScore('foundation', 50)">+50</button>
+                            <button class="btn" style="background: var(--bg-tertiary); color: var(--text-primary);" onclick="addScore('foundation', 20)">+20</button>
+                            <button class="btn" style="background: #CBD5E0; color: var(--text-secondary);" onclick="addScore('foundation', -10)">-10</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Structure팀 -->
+                    <div style="margin-bottom: 16px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                            <span style="font-weight: 700; font-size: 15px; color: var(--text-primary);">💧 Structure팀</span>
+                            <span style="font-weight: 800; font-size: 17px; color: var(--team-2);" id="score-structure">0점</span>
+                        </div>
+                        <div class="score-bar">
+                            <div class="score-fill team-water" id="bar-structure" style="width: 0%;">0점</div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px;">
+                            <button class="btn" style="background: var(--team-2); color: white;" onclick="addScore('structure', 100)">+100</button>
+                            <button class="btn" style="background: #B3BCF5; color: var(--team-2);" onclick="addScore('structure', 50)">+50</button>
+                            <button class="btn" style="background: var(--bg-tertiary); color: var(--text-primary);" onclick="addScore('structure', 20)">+20</button>
+                            <button class="btn" style="background: #CBD5E0; color: var(--text-secondary);" onclick="addScore('structure', -10)">-10</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Design팀 -->
+                    <div style="margin-bottom: 16px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                            <span style="font-weight: 700; font-size: 15px; color: var(--text-primary);">🌿 Design팀</span>
+                            <span style="font-weight: 800; font-size: 17px; color: var(--team-3);" id="score-design">0점</span>
+                        </div>
+                        <div class="score-bar">
+                            <div class="score-fill team-earth" id="bar-design" style="width: 0%;">0점</div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px;">
+                            <button class="btn" style="background: var(--team-3); color: white;" onclick="addScore('design', 100)">+100</button>
+                            <button class="btn" style="background: #9AE6B4; color: var(--team-3);" onclick="addScore('design', 50)">+50</button>
+                            <button class="btn" style="background: var(--bg-tertiary); color: var(--text-primary);" onclick="addScore('design', 20)">+20</button>
+                            <button class="btn" style="background: #CBD5E0; color: var(--text-secondary);" onclick="addScore('design', -10)">-10</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Finish팀 -->
+                    <div style="margin-bottom: 16px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                            <span style="font-weight: 700; font-size: 15px; color: var(--text-primary);">💨 Finish팀</span>
+                            <span style="font-weight: 800; font-size: 17px; color: var(--team-4);" id="score-finish">0점</span>
+                        </div>
+                        <div class="score-bar">
+                            <div class="score-fill team-air" id="bar-finish" style="width: 0%;">0점</div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px;">
+                            <button class="btn" style="background: var(--team-4); color: white;" onclick="addScore('finish', 100)">+100</button>
+                            <button class="btn" style="background: #D6BCFA; color: var(--team-4);" onclick="addScore('finish', 50)">+50</button>
+                            <button class="btn" style="background: var(--bg-tertiary); color: var(--text-primary);" onclick="addScore('finish', 20)">+20</button>
+                            <button class="btn" style="background: #CBD5E0; color: var(--text-secondary);" onclick="addScore('finish', -10)">-10</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn" style="width: 100%; margin-top: 16px; background: var(--bg-tertiary); color: var(--text-primary);" onclick="resetScores()">
+                    🔄 점수 초기화
+                </button>
+            </div>
+        </div>
+        
+        <!-- 오른쪽: 미션 컨트롤 -->
+        <div>
+            <div class="card">
+                <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">
+                    🎯 미션 컨트롤
+                </h3>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px;">
+                    <div class="card mission-card" style="background: linear-gradient(135deg, #FC8181 0%, #F56565 100%); color: white; padding: 18px;" onclick="showMission(1)">
+                        <div style="font-size: 12px; font-weight: 600; opacity: 0.9; margin-bottom: 4px;">Mission 1</div>
+                        <h4 style="font-weight: 700; margin-bottom: 8px; font-size: 15px;">건축 상식 퀴즈</h4>
+                        <div style="font-size: 13px; opacity: 0.9;">⏱️ 5분 | 💯 100점</div>
+                    </div>
+                    
+                    <div class="card mission-card" style="background: linear-gradient(135deg, #667EEA 0%, #5A67D8 100%); color: white; padding: 18px;" onclick="showMission(2)">
+                        <div style="font-size: 12px; font-weight: 600; opacity: 0.9; margin-bottom: 4px;">Mission 2</div>
+                        <h4 style="font-weight: 700; margin-bottom: 8px; font-size: 15px;">인간 피라미드</h4>
+                        <div style="font-size: 13px; opacity: 0.9;">⏱️ 15분 | 💯 150점</div>
+                    </div>
+                    
+                    <div class="card mission-card" style="background: linear-gradient(135deg, #48BB78 0%, #38A169 100%); color: white; padding: 18px;" onclick="showMission(3)">
+                        <div style="font-size: 12px; font-weight: 600; opacity: 0.9; margin-bottom: 4px;">Mission 3</div>
+                        <h4 style="font-weight: 700; margin-bottom: 8px; font-size: 15px;">팀 구호 만들기</h4>
+                        <div style="font-size: 13px; opacity: 0.9;">⏱️ 10분 | 💯 80점</div>
+                    </div>
+                    
+                    <div class="card mission-card" style="background: linear-gradient(135deg, #9F7AEA 0%, #805AD5 100%); color: white; padding: 18px;" onclick="showMission(4)">
+                        <div style="font-size: 12px; font-weight: 600; opacity: 0.9; margin-bottom: 4px;">Mission 4</div>
+                        <h4 style="font-weight: 700; margin-bottom: 8px; font-size: 15px;">건축물 스케치</h4>
+                        <div style="font-size: 13px; opacity: 0.9;">⏱️ 15분 | 💯 120점</div>
+                    </div>
+                    
+                    <div class="card mission-card" style="background: linear-gradient(135deg, #ED8936 0%, #DD6B20 100%); color: white; padding: 18px;" onclick="showMission(5)">
+                        <div style="font-size: 12px; font-weight: 600; opacity: 0.9; margin-bottom: 4px;">Mission 5</div>
+                        <h4 style="font-weight: 700; margin-bottom: 8px; font-size: 15px;">포토 챌린지</h4>
+                        <div style="font-size: 13px; opacity: 0.9;">⏱️ 10분 | 💯 100점</div>
+                    </div>
+                    
+                    <div class="card mission-card" style="background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%); color: white; padding: 18px;" onclick="showMission(6)">
+                        <div style="font-size: 12px; font-weight: 600; opacity: 0.9; margin-bottom: 4px;">Mission 6</div>
+                        <h4 style="font-weight: 700; margin-bottom: 8px; font-size: 15px;">릴레이 칭찬</h4>
+                        <div style="font-size: 13px; opacity: 0.9;">⏱️ 10분 | 💯 80점</div>
+                    </div>
+                    
+                    <div class="card mission-card" style="background: linear-gradient(135deg, #48BB78 0%, #2F855A 100%); color: white; padding: 18px;" onclick="showMission(7)">
+                        <div style="font-size: 12px; font-weight: 600; opacity: 0.9; margin-bottom: 4px;">Mission 7</div>
+                        <h4 style="font-weight: 700; margin-bottom: 8px; font-size: 15px;">웰니스 빙고</h4>
+                        <div style="font-size: 13px; opacity: 0.9;">⏱️ 10분 | 💯 90점</div>
+                    </div>
+                    
+                    <div class="card mission-card" style="background: linear-gradient(135deg, #667EEA 0%, #F093FB 100%); color: white; padding: 18px; border: 2px solid rgba(255,255,255,0.3);" onclick="showMission(8)">
+                        <div style="font-size: 12px; font-weight: 600; margin-bottom: 4px;">Mission 8 (최종)</div>
+                        <h4 style="font-weight: 700; margin-bottom: 8px; font-size: 15px;">비전 영상 제작</h4>
+                        <div style="font-size: 13px;">⏱️ 20분 | 💯 200점</div>
+                    </div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px;">
+                    <button class="btn" style="background: var(--accent-1); color: white;" onclick="openProjector()">
+                        📺 프로젝터 화면 열기
+                    </button>
+                    <button class="btn" style="background: var(--accent-2); color: white;" onclick="generateReport()">
+                        📊 결과 리포트
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 푸터 -->
+    <div class="footer">
+        <p style="font-size: 18px; margin-bottom: 6px;">
+            ✨ <strong>Developed by Demian 임정훈</strong> ✨
+        </p>
+        <p style="font-size: 13px; opacity: 0.9;">
+            One Team Pulse 2026 | 희림건축 신입사원 OT 전용 시스템
+        </p>
+    </div>
+</div>
+
+<!-- 미션 큐시트 모달 -->
+<div id="missionModal" class="modal">
+    <div class="modal-content">
+        <div id="missionContent"></div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px;">
+            <button class="btn" style="background: var(--accent-1); color: white; padding: 14px;" onclick="startMission()">
+                ▶️ 미션 시작
+            </button>
+            <button class="btn" style="background: var(--bg-tertiary); color: var(--text-primary); padding: 14px;" onclick="closeMission()">
+                닫기
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let scores = { foundation: 0, structure: 0, design: 0, finish: 0 };
+    let isDarkMode = false;
+    let currentMission = null;
+    
+    const missions = {
+        1: {
+            title: "Mission 1: 건축 상식 퀴즈",
+            points: 100,
+            description: "희림건축의 역사와 건축 기초 지식을 테스트합니다.",
+            instructions: `
+                <h3 style="font-weight: 700; margin-bottom: 10px; color: var(--text-primary);">📝 진행 방법</h3>
+                <p style="color: var(--text-secondary); font-size: 14px;">1. 참가자 앱에 5개 문제가 자동으로 표시됩니다</p>
+                <p style="color: var(--text-secondary); font-size: 14px;">2. 팀원들이 함께 상의하여 답변합니다</p>
+                <p style="color: var(--text-secondary); font-size: 14px;">3. 5분 제한 시간</p>
+                <p style="color: var(--text-secondary); font-size: 14px;">4. 정답 1개당 20점 (총 100점)</p>
+                
+                <h3 style="font-weight: 700; margin: 18px 0 10px 0; color: var(--text-primary);">🎤 진행 멘트</h3>
+                <div style="background: var(--bg-secondary); padding: 16px; border-radius: 10px; border-left: 3px solid var(--accent-1);">
+                    <p style="color: var(--text-secondary); line-height: 1.6; font-size: 14px;">
+                        "여러분, 첫 번째 미션입니다! 희림건축의 역사와 건축 기초를 테스트하는 퀴즈입니다. 
+                        팀원들과 함께 상의하여 정답을 맞춰주세요. 제한 시간은 5분입니다. 시작!"
+                    </p>
+                </div>
+                
+                <h3 style="font-weight: 700; margin: 18px 0 10px 0; color: var(--text-primary);">✅ 판정 기준</h3>
+                <p style="color: var(--text-secondary); font-size: 14px;">• 자동 채점 (앱에서 처리)</p>
+                <p style="color: var(--text-secondary); font-size: 14px;">• 정답 개수에 따라 자동 점수 부여</p>
+            `,
+            time: 5
+        },
+        2: {
+            title: "Mission 2: 인간 피라미드",
+            points: 150,
+            description: "팀원들이 신체로 안정적인 피라미드 구조를 만듭니다.",
+            instructions: `
+                <h3 style="font-weight: 700; margin-bottom: 10px; color: var(--text-primary);">🏗️ 진행 방법</h3>
+                <p style="color: var(--text-secondary); font-size: 14px;">1. 팀원 전원이 참여하여 3단 피라미드 구성</p>
+                <p style="color: var(--text-secondary); font-size: 14px;">2. 30초 이상 안정적으로 유지</p>
+                <p style="color: var(--text-secondary); font-size: 14px;">3. 데미안님이 사진 촬영</p>
+                <p style="color: var(--text-secondary); font-size: 14px;">4. 안전 제일!</p>
+                
+                <h3 style="font-weight: 700; margin: 18px 0 10px 0; color: var(--text-primary);">🎤 진행 멘트</h3>
+                <div style="background: var(--bg-secondary); padding: 16px; border-radius: 10px; border-left: 3px solid var(--team-2);">
+                    <p style="color: var(--text-secondary); line-height: 1.6; font-size: 14px;">
+                        "건축의 가장 기본은 '구조의 안정성'입니다. 이번 미션은 여러분의 몸으로 
+                        가장 안정적인 피라미드를 만드는 것입니다. 안전에 유의하며 30초간 유지해주세요!"
+                    </p>
+                </div>
+                
+                <h3 style="font-weight: 700; margin: 18px 0 10px 0; color: var(--text-primary);">✅ 판정 기준</h3>
+                <p style="color: var(--text-secondary); font-size: 14px;">• 전원 참여: 필수</p>
+                <p style="color: var(--text-secondary); font-size: 14px;">• 30초 유지: +150점</p>
+                <p style="color: var(--text-secondary); font-size: 14px;">• 창의적 구조: +20점 (보너스)</p>
+            `,
+            time: 15
+        },
+        3: {
+            title: "Mission 3: 팀 구호 만들기",
+            points: 80,
+            description: "건축 관련 창의적인 팀 구호를 만듭니다.",
+            instructions: `
+                <h3 style="font-weight: 700; margin-bottom: 10px; color: var(--text-primary);">📣 진행 방법</h3>
+                <p style="color: var(--text-secondary); font-size: 14px;">1. 5분 동안 팀 구호 창작</p>
+                <p style="color: var(--text-secondary); font-size: 14px;">2. 건축/희림 관련 키워드 포함</p>
+                <p style="color: var(--text-secondary); font-size: 14px;">3. 팀 전원이 함께 외치기</p>
+                
+                <h3 style="font-weight: 700; margin: 18px 0 10px 0; color: var(--text-primary);">✅ 판정 기준</h3>
+                <p style="color: var(--text-secondary); font-size: 14px;">• 창의성: 80점</p>
+                <p style="color: var(--text-secondary); font-size: 14px;">• 가장 큰 소리: +20점 (보너스)</p>
+            `,
+            time: 10
+        },
+        4: { title: "Mission 4: 건축물 스케치", points: 120, time: 15, description: "제시된 건축물을 15분 안에 스케치합니다.", instructions: "<h3>진행 중...</h3>" },
+        5: { title: "Mission 5: 포토 챌린지", points: 100, time: 10, description: "창의적인 단체 사진을 촬영합니다.", instructions: "<h3>진행 중...</h3>" },
+        6: { title: "Mission 6: 릴레이 칭찬", points: 80, time: 10, description: "팀원들이 돌아가며 서로를 칭찬합니다.", instructions: "<h3>진행 중...</h3>" },
+        7: { title: "Mission 7: 웰니스 빙고", points: 90, time: 10, description: "건강 관련 빙고 게임", instructions: "<h3>진행 중...</h3>" },
+        8: { title: "Mission 8: 비전 영상 제작", points: 200, time: 20, description: "희림의 미래를 담은 10초 영상", instructions: "<h3>진행 중...</h3>" }
+    };
+    
+    function login() {
+        const password = document.getElementById('passwordInput').value;
+        if (password === 'demian2026') {
+            document.getElementById('loginModal').classList.remove('active');
+            document.getElementById('mainApp').style.display = 'block';
+        } else {
+            alert('비밀번호가 올바르지 않습니다!');
+            document.getElementById('passwordInput').value = '';
+        }
+    }
+    
+    document.getElementById('passwordInput')?.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') login();
+    });
+    
+    function closeTutorial() {
+        document.getElementById('tutorialModal').classList.remove('active');
+        document.getElementById('loginModal').classList.add('active');
+    }
+    
+    function showTutorial() {
+        document.getElementById('tutorialModal').classList.add('active');
+    }
+    
+    function toggleDarkMode() {
+        isDarkMode = !isDarkMode;
+        document.body.classList.toggle('dark-mode');
+        document.getElementById('modeIcon').textContent = isDarkMode ? '☀️' : '🌙';
+    }
+    
+    function addScore(team, points) {
+        scores[team] = Math.max(0, scores[team] + points);
+        updateScoreBoard();
+    }
+    
+    function updateScoreBoard() {
+        const maxScore = Math.max(...Object.values(scores), 1);
+        
+        Object.keys(scores).forEach(team => {
+            const score = scores[team];
+            const percentage = Math.min((score / maxScore) * 100, 100);
+            
+            document.getElementById(`score-${team}`).textContent = `${score}점`;
+            const bar = document.getElementById(`bar-${team}`);
+            bar.style.width = `${percentage}%`;
+            bar.textContent = `${score}점`;
+        });
+    }
+    
+    function resetScores() {
+        if (confirm('정말 모든 점수를 초기화하시겠습니까?')) {
+            scores = { foundation: 0, structure: 0, design: 0, finish: 0 };
+            updateScoreBoard();
+        }
+    }
+    
+    function showMission(num) {
+        currentMission = num;
+        const mission = missions[num];
+        document.getElementById('missionContent').innerHTML = `
+            <h2 style="font-size: 22px; font-weight: 800; margin-bottom: 8px; color: var(--primary);">
+                ${mission.title}
+            </h2>
+            <p style="font-size: 14px; margin-bottom: 20px; color: var(--text-muted);">
+                ${mission.description}
+            </p>
+            ${mission.instructions}
+            <div style="margin-top: 20px; padding: 16px; background: var(--bg-secondary); border-radius: 10px;">
+                <p style="font-weight: 700; color: var(--text-primary); font-size: 14px;">⏱️ 제한 시간: ${mission.time}분</p>
+                <p style="font-weight: 700; color: var(--accent-1); font-size: 14px; margin-top: 4px;">🎁 획득 점수: ${mission.points}점</p>
+            </div>
+        `;
+        document.getElementById('missionModal').classList.add('active');
+    }
+    
+    function closeMission() {
+        document.getElementById('missionModal').classList.remove('active');
+    }
+    
+    function startMission() {
+        if (currentMission) {
+            const mission = missions[currentMission];
+            alert(`✅ ${mission.title} 시작!\n\n참가자 화면에 미션이 전송되었습니다.\n타이머가 시작됩니다. (${mission.time}분)`);
+            closeMission();
+        }
+    }
+    
+    function openProjector() {
+        window.open('one-team-pulse-projector.html', '_blank', 'width=1920,height=1080');
+    }
+    
+    function generateReport() {
+        const sortedTeams = Object.entries(scores)
+            .sort((a, b) => b[1] - a[1])
+            .map(([team, score], index) => {
+                const medals = ['🥇', '🥈', '🥉', '4️⃣'];
+                return `${medals[index]} ${team}팀: ${score}점`;
+            })
+            .join('\n');
+        
+        alert(`📊 희림건축 OT 2026 최종 결과\n\n${sortedTeams}\n\n모든 팀이 수고하셨습니다! 🎉`);
+    }
+</script>
+<script>
+// ========================================
+// Firebase 실시간 동기화
+// ========================================
+
+// 데이터베이스 참조
+const database = firebase.database();
+
+// 세션 ID 생성 (URL에 표시될 고유 ID)
+const sessionId = 'session_' + Date.now();
+console.log('🔥 세션 ID:', sessionId);
+
+// 세션 데이터 참조
+const sessionRef = database.ref('sessions/' + sessionId);
+
+// 초기 세션 데이터 생성
+sessionRef.set({
+    sessionId: sessionId,
+    createdAt: Date.now(),
+    createdDate: new Date().toISOString(),
+    scores: { fire: 0, water: 0, earth: 0, air: 0 },
+    currentMission: null,
+    missions: {
+        m1: { status: 'pending', name: 'AI 빙고' },
+        m2: { status: 'pending', name: '프로파일링 퀴즈' },
+        m3: { status: 'pending', name: '희림 프로젝트 퀴즈' },
+        m4: { status: 'pending', name: '단체 포즈샷' },
+        m5: { status: 'pending', name: '타인 소개' },
+        m6: { status: 'pending', name: '칭찬 샤워' }
+    }
+});
+
+// 참가자 URL 생성
+const participantURL = window.location.origin + '/one-team-pulse-participant.html?session=' + sessionId;
+const projectorURL = window.location.origin + '/one-team-pulse-projector.html?session=' + sessionId;
+
+console.log('📱 참가자 URL:', participantURL);
+console.log('📺 프로젝터 URL:', projectorURL);
+
+// 화면에 URL 표시 (선택사항)
+setTimeout(() => {
+    alert(`세션이 시작되었습니다!\n\n참가자 URL:\n${participantURL}\n\n프로젝터 URL:\n${projectorURL}\n\nQR 코드를 생성하여 참가자들에게 공유하세요!`);
+}, 1000);
+
+// 기존 updateScores 함수 찾아서 수정
+// (파일에 이미 있는 updateScores 함수를 아래 코드로 교체)
+
+function updateScores() {
+    // Firebase에 점수 저장
+    sessionRef.update({
+        scores: state.scores,
+        lastUpdated: Date.now()
+    }).then(() => {
+        console.log('✅ Firebase 점수 업데이트 성공!');
+    }).catch((error) => {
+        console.error('❌ Firebase 점수 업데이트 실패:', error);
+    });
+    
+    // UI 업데이트
+    document.getElementById('fireScore').textContent = state.scores.fire;
+    document.getElementById('waterScore').textContent = state.scores.water;
+    document.getElementById('earthScore').textContent = state.scores.earth;
+    document.getElementById('airScore').textContent = state.scores.air;
+}
+
+// 미션 시작 함수 수정
+const originalStartMission = window.startMission || function(missionId) {};
+window.startMission = function(missionId) {
+    // 기존 로직 실행
+    if (originalStartMission) originalStartMission(missionId);
+    
+    // Firebase에 미션 상태 저장
+    sessionRef.update({
+        currentMission: missionId
+    });
+    
+    sessionRef.child('missions').child(missionId).update({
+        status: 'active',
+        startedAt: Date.now()
+    });
+    
+    console.log('🎯 미션 시작:', missionId);
+};
+
+// 미션 완료 함수 추가
+window.completeMission = function(missionId) {
+    sessionRef.child('missions').child(missionId).update({
+        status: 'completed',
+        completedAt: Date.now()
+    });
+    
+    console.log('✅ 미션 완료:', missionId);
+};
+</script>
+
+</body>
+</html>
+</body>
+</html>

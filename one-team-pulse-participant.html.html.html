@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>One Team Pulse 2026 - 참가자 앱</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyDF6W91dwIR5I8Te0e9DEduGn8uw0YwgSQ",
+    authDomain: "one-team-pulse-2026.firebaseapp.com",
+    databaseURL: "https://one-team-pulse-2026-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "one-team-pulse-2026",
+    storageBucket: "one-team-pulse-2026.firebasestorage.app",
+    messagingSenderId: "722178709688",
+    appId: "1:722178709688:web:12210aa5873a3c1cef7c4d",
+    measurementId: "G-E7QNSQ6ETV"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-database-compat.js"></script>
+    
+    <script>
+      const firebaseConfig = {
+        apiKey: "YOUR_API_KEY",
+        authDomain: "one-team-pulse-2026.firebaseapp.com",
+        databaseURL: "https://one-team-pulse-2026-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "one-team-pulse-2026",
+        storageBucket: "one-team-pulse-2026.appspot.com",
+        messagingSenderId: "722178709688",
+        appId: "1:722178709688:web:12210aa5873a3c1cef7c4d"
+      };
+      
+      firebase.initializeApp(firebaseConfig);
+      console.log('✅ Firebase 초기화 완료!');
+    </script>
+    
+    <style>
+        * {
+            font-family: 'Noto Sans KR', sans-serif !important;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .btn {
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            font-size: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .btn:active {
+            transform: scale(0.95);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667EEA, #764BA2);
+            color: white;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #48BB78, #38A169);
+            color: white;
+        }
+        
+        .team-fire { background: linear-gradient(135deg, #FC8181, #F56565); }
+        .team-water { background: linear-gradient(135deg, #667EEA, #5A67D8); }
+        .team-earth { background: linear-gradient(135deg, #48BB78, #38A169); }
+        .team-air { background: linear-gradient(135deg, #9F7AEA, #805AD5); }
+        
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .bingo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 20px 0;
+        }
+        
+        .bingo-cell {
+            aspect-ratio: 1;
+            background: #F7FAFC;
+            border: 2px solid #E2E8F0;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        
+        .bingo-cell:active {
+            transform: scale(0.95);
+        }
+        
+        .bingo-cell.matched {
+            background: linear-gradient(135deg, #48BB78, #38A169);
+            color: white;
+            border-color: #38A169;
+        }
+        
+        .keyword-tag {
+            font-size: 10px;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 6px;
+            background: #667EEA;
+            color: white;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4">
+    <!-- 헤더 -->
+    <div class="text-center mb-8">
+        <h1 class="text-4xl font-black text-white mb-2">One Team Pulse</h1>
+        <p class="text-lg text-white opacity-90">희림건축 신입사원 OT 2026</p>
+    </div>
+
+    <!-- 상태 섹션 -->
+    <div class="card mb-6">
+        <div class="text-center mb-4">
+            <h2 class="text-xl font-bold text-gray-800 mb-2">내 정보</h2>
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-600 mb-1">코드네임</label>
+                    <input type="text" id="codename" placeholder="예: Phoenix, Dragon, Thunder..." 
+                           class="w-full p-3 border border-gray-300 rounded-lg text-center font-bold">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-600 mb-1">팀 선택</label>
+                    <select id="teamSelect" class="w-full p-3 border border-gray-300 rounded-lg font-bold">
+                        <option value="">팀을 선택하세요</option>
+                        <option value="fire">🔥 FIRE 팀</option>
+                        <option value="water">💧 WATER 팀</option>
+                        <option value="earth">🌿 EARTH 팀</option>
+                        <option value="air">💨 AIR 팀</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 점수판 -->
+    <div class="card mb-6">
+        <h2 class="text-xl font-bold text-gray-800 mb-4 text-center">실시간 점수판</h2>
+        <div class="grid grid-cols-2 gap-3">
+            <div class="team-fire p-4 rounded-lg text-center">
+                <div class="text-2xl mb-1">🔥</div>
+                <div class="text-white font-bold text-sm">FIRE</div>
+                <div class="text-white text-xl font-black" id="fireScore">0</div>
+            </div>
+            <div class="team-water p-4 rounded-lg text-center">
+                <div class="text-2xl mb-1">💧</div>
+                <div class="text-white font-bold text-sm">WATER</div>
+                <div class="text-white text-xl font-black" id="waterScore">0</div>
+            </div>
+            <div class="team-earth p-4 rounded-lg text-center">
+                <div class="text-2xl mb-1">🌿</div>
+                <div class="text-white font-bold text-sm">EARTH</div>
+                <div class="text-white text-xl font-black" id="earthScore">0</div>
+            </div>
+            <div class="team-air p-4 rounded-lg text-center">
+                <div class="text-2xl mb-1">💨</div>
+                <div class="text-white font-bold text-sm">AIR</div>
+                <div class="text-white text-xl font-black" id="airScore">0</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 현재 미션 -->
+    <div class="card mb-6">
+        <h2 class="text-xl font-bold text-gray-800 mb-4 text-center">현재 미션</h2>
+        <div id="currentMissionDisplay" class="text-center py-8">
+            <div class="text-4xl mb-3">⏳</div>
+            <div class="text-gray-600 font-semibold">미션 대기 중...</div>
+            <div class="text-sm text-gray-400 mt-2">관리자가 미션을 시작하면 자동으로 표시됩니다</div>
+        </div>
+    </div>
+
+    <!-- M1: AI 빙고 -->
+    <div id="mission1" class="card mb-6 hidden">
+        <h2 class="text-xl font-bold text-gray-800 mb-4 text-center">
+            🤖 너도 나도 AI 빙고
+        </h2>
+        
+        <!-- 키워드 입력 섹션 -->
+        <div id="keywordInput" class="mb-6">
+            <h3 class="text-lg font-bold mb-3">AI 빙고 키워드 5개 입력</h3>
+            <div class="space-y-2">
+                <input type="text" id="keyword1" placeholder="#고양이" class="w-full p-3 border rounded-lg">
+                <input type="text" id="keyword2" placeholder="#번지점프" class="w-full p-3 border rounded-lg">
+                <input type="text" id="keyword3" placeholder="#ISTJ" class="w-full p-3 border rounded-lg">
+                <input type="text" id="keyword4" placeholder="#민트초코불호" class="w-full p-3 border rounded-lg">
+                <input type="text" id="keyword5" placeholder="#등산" class="w-full p-3 border rounded-lg">
+            </div>
+            <button onclick="submitKeywords()" class="btn btn-primary w-full mt-4">
+                키워드 등록하기
+            </button>
+        </div>
+
+        <!-- 빙고 게임 섹션 -->
+        <div id="bingoGame" class="hidden">
+            <h3 class="text-lg font-bold mb-3">빙고 게임</h3>
+            <p class="text-sm text-gray-600 mb-4">키워드 주인을 찾아 매칭하세요!</p>
+            
+            <div class="bingo-grid" id="bingoGrid">
+                <!-- 동적으로 생성 -->
+            </div>
+            
+            <button onclick="checkBingo()" id="bingoButton" class="btn btn-success w-full mt-4" disabled>
+                빙고!
+            </button>
+        </div>
+    </div>
+
+    <!-- M2: 프로파일링 퀴즈 -->
+    <div id="mission2" class="card mb-6 hidden">
+        <h2 class="text-xl font-bold text-gray-800 mb-4 text-center">
+            🕵️ 프로파일링 퀴즈
+        </h2>
+        <div class="text-center py-8">
+            <div class="text-4xl mb-3">❓</div>
+            <div class="text-gray-600 font-semibold">프로젝터를 확인하세요</div>
+            <div class="text-sm text-gray-400 mt-2">퀴즈가 시작되면 답안을 입력할 수 있습니다</div>
+        </div>
+        
+        <div id="quizAnswer" class="hidden">
+            <input type="text" id="answerInput" placeholder="정답을 입력하세요" 
+                   class="w-full p-3 border rounded-lg mb-4">
+            <button onclick="submitAnswer()" class="btn btn-primary w-full">
+                답안 제출
+            </button>
+        </div>
+    </div>
+
+    <!-- M5: 타인 소개 투표 -->
+    <div id="mission5" class="card mb-6 hidden">
+        <h2 class="text-xl font-bold text-gray-800 mb-4 text-center">
+            🎙️ 타인 소개 투표
+        </h2>
+        <p class="text-sm text-gray-600 mb-4 text-center">
+            가장 인상 깊은 소개를 한 팀을 선택하세요
+        </p>
+        
+        <div class="space-y-3">
+            <button onclick="vote('fire')" class="w-full p-4 border-2 border-gray-300 rounded-lg hover:border-red-400 transition-all">
+                <div class="text-2xl mb-1">🔥</div>
+                <div class="font-bold">FIRE 팀</div>
+            </button>
+            <button onclick="vote('water')" class="w-full p-4 border-2 border-gray-300 rounded-lg hover:border-blue-400 transition-all">
+                <div class="text-2xl mb-1">💧</div>
+                <div class="font-bold">WATER 팀</div>
+            </button>
+            <button onclick="vote('earth')" class="w-full p-4 border-2 border-gray-300 rounded-lg hover:border-green-400 transition-all">
+                <div class="text-2xl mb-1">🌿</div>
+                <div class="font-bold">EARTH 팀</div>
+            </button>
+            <button onclick="vote('air')" class="w-full p-4 border-2 border-gray-300 rounded-lg hover:border-purple-400 transition-all">
+                <div class="text-2xl mb-1">💨</div>
+                <div class="font-bold">AIR 팀</div>
+            </button>
+        </div>
+    </div>
+
+    <!-- 연결 상태 -->
+    <div class="fixed bottom-4 right-4">
+        <div id="connectionStatus" class="px-3 py-2 rounded-full text-xs font-bold bg-gray-500 text-white">
+            연결 중...
+        </div>
+    </div>
+
+    <script>
+        // ========================================
+        // 전역 상태 관리
+        // ========================================
+        const state = {
+            codename: '',
+            team: '',
+            currentMission: null,
+            connected: false,
+            keywords: ['', '', '', '', ''],
+            bingoData: [],
+            bingoMatched: [false, false, false, false, false, false, false, false, false]
+        };
+
+        // ========================================
+        // Firebase 실시간 동기화
+        // ========================================
+        
+        // URL에서 세션 ID 가져오기
+        const urlParams = new URLSearchParams(window.location.search);
+        const sessionId = urlParams.get('session');
+        
+        if (!sessionId) {
+            alert('⚠️ 세션 ID가 없습니다!\n\n관리자가 제공한 QR 코드를 다시 스캔해주세요.');
+            document.getElementById('connectionStatus').textContent = '연결 실패';
+            document.getElementById('connectionStatus').className = 'px-3 py-2 rounded-full text-xs font-bold bg-red-500 text-white';
+        } else {
+            console.log('🔥 세션 접속:', sessionId);
+            
+            const database = firebase.database();
+            const sessionRef = database.ref('sessions/' + sessionId);
+            
+            // 실시간 점수 리스너
+            sessionRef.child('scores').on('value', (snapshot) => {
+                const scores = snapshot.val();
+                if (scores) {
+                    console.log('📊 점수 업데이트:', scores);
+                    document.getElementById('fireScore').textContent = scores.fire || 0;
+                    document.getElementById('waterScore').textContent = scores.water || 0;
+                    document.getElementById('earthScore').textContent = scores.earth || 0;
+                    document.getElementById('airScore').textContent = scores.air || 0;
+                }
+            });
+            
+            // 현재 미션 리스너
+            sessionRef.child('currentMission').on('value', (snapshot) => {
+                const missionId = snapshot.val();
+                state.currentMission = missionId;
+                console.log('🎯 미션 변경:', missionId);
+                showMission(missionId);
+            });
+            
+            // 연결 상태 모니터링
+            const connectedRef = database.ref('.info/connected');
+            connectedRef.on('value', (snapshot) => {
+                if (snapshot.val() === true) {
+                    console.log('✅ Firebase 연결됨');
+                    state.connected = true;
+                    document.getElementById('connectionStatus').textContent = '연결됨';
+                    document.getElementById('connectionStatus').className = 'px-3 py-2 rounded-full text-xs font-bold bg-green-500 text-white';
+                } else {
+                    console.log('❌ Firebase 연결 끊김');
+                    state.connected = false;
+                    document.getElementById('connectionStatus').textContent = '연결 끊김';
+                    document.getElementById('connectionStatus').className = 'px-3 py-2 rounded-full text-xs font-bold bg-red-500 text-white';
+                }
+            });
+        }
+
+        // ========================================
+        // 미션 관리
+        // ========================================
+        
+        function showMission(missionId) {
+            // 모든 미션 숨기기
+            document.querySelectorAll('[id^="mission"]').forEach(el => el.classList.add('hidden'));
+            
+            // 현재 미션 표시 업데이트
+            const currentDisplay = document.getElementById('currentMissionDisplay');
+            
+            if (!missionId) {
+                currentDisplay.innerHTML = `
+                    <div class="text-4xl mb-3">⏳</div>
+                    <div class="text-gray-600 font-semibold">미션 대기 중...</div>
+                    <div class="text-sm text-gray-400 mt-2">관리자가 미션을 시작하면 자동으로 표시됩니다</div>
+                `;
+                return;
+            }
+            
+            const missions = {
+                m1: { emoji: '🤖', name: 'AI 빙고' },
+                m2: { emoji: '🕵️', name: '프로파일링 퀴즈' },
+                m3: { emoji: '🏛️', name: '희림 프로젝트 퀴즈' },
+                m4: { emoji: '📸', name: '단체 포즈샷' },
+                m5: { emoji: '🎙️', name: '타인 소개' },
+                m6: { emoji: '💖', name: '칭찬 샤워' }
+            };
+            
+            const mission = missions[missionId];
+            if (mission) {
+                currentDisplay.innerHTML = `
+                    <div class="text-4xl mb-3">${mission.emoji}</div>
+                    <div class="text-gray-800 font-bold text-lg">${mission.name}</div>
+                    <div class="text-sm text-green-600 mt-2 font-semibold">진행 중</div>
+                `;
+                
+                // 해당 미션 화면 표시
+                if (missionId === 'm1') {
+                    document.getElementById('mission1').classList.remove('hidden');
+                    initMission1();
+                } else if (missionId === 'm2') {
+                    document.getElementById('mission2').classList.remove('hidden');
+                } else if (missionId === 'm5') {
+                    document.getElementById('mission5').classList.remove('hidden');
+                }
+            }
+        }
+
+        // ========================================
+        // M1: AI 빙고
+        // ========================================
+        
+        function initMission1() {
+            // 키워드가 이미 등록되어 있으면 빙고 게임 시작
+            const hasKeywords = state.keywords.some(k => k.trim() !== '');
+            if (hasKeywords) {
+                startBingoGame();
+            }
+        }
+        
+        function submitKeywords() {
+            const keywords = [];
+            for (let i = 1; i <= 5; i++) {
+                const value = document.getElementById(`keyword${i}`).value.trim();
+                if (!value) {
+                    alert('모든 키워드를 입력해주세요!');
+                    return;
+                }
+                keywords.push(value);
+            }
+            
+            state.keywords = keywords;
+            console.log('📝 키워드 등록:', keywords);
+            
+            // Firebase에 키워드 저장 (선택사항)
+            if (sessionId && state.team) {
+                const database = firebase.database();
+                database.ref(`sessions/${sessionId}/participants/${state.team}/${state.codename}`).set({
+                    keywords: keywords,
+                    timestamp: Date.now()
+                });
+            }
+            
+            startBingoGame();
+        }
+        
+        function startBingoGame() {
+            document.getElementById('keywordInput').classList.add('hidden');
+            document.getElementById('bingoGame').classList.remove('hidden');
+            
+            // 샘플 빙고 데이터 생성 (실제로는 서버에서 가져와야 함)
+            const sampleKeywords = [
+                '#고양이', '#번지점프', '#ISTJ',
+                '#민트초코불호', '#등산', '#독서',
+                '#여행', '#영화감상', '#요리'
+            ];
+            
+            const bingoGrid = document.getElementById('bingoGrid');
+            bingoGrid.innerHTML = '';
+            
+            sampleKeywords.forEach((keyword, index) => {
+                const cell = document.createElement('div');
+                cell.className = 'bingo-cell';
+                cell.innerHTML = `<div class="keyword-tag">${keyword}</div>`;
+                cell.onclick = () => matchKeyword(index);
+                bingoGrid.appendChild(cell);
+            });
+        }
+        
+        function matchKeyword(index) {
+            const cells = document.querySelectorAll('.bingo-cell');
+            const cell = cells[index];
+            
+            if (state.bingoMatched[index]) {
+                // 이미 매칭된 경우 해제
+                cell.classList.remove('matched');
+                state.bingoMatched[index] = false;
+            } else {
+                // 매칭 처리
+                cell.classList.add('matched');
+                state.bingoMatched[index] = true;
+            }
+            
+            // 빙고 체크
+            const matchedCount = state.bingoMatched.filter(m => m).length;
+            const bingoButton = document.getElementById('bingoButton');
+            
+            if (checkBingoComplete()) {
+                bingoButton.disabled = false;
+                bingoButton.textContent = '빙고! 🎉';
+            } else {
+                bingoButton.disabled = true;
+                bingoButton.textContent = `빙고! (${matchedCount}/9)`;
+            }
+        }
+        
+        function checkBingoComplete() {
+            // 가로, 세로, 대각선 체크
+            const grid = state.bingoMatched;
+            
+            // 가로 체크
+            for (let i = 0; i < 3; i++) {
+                if (grid[i*3] && grid[i*3+1] && grid[i*3+2]) return true;
+            }
+            
+            // 세로 체크
+            for (let i = 0; i < 3; i++) {
+                if (grid[i] && grid[i+3] && grid[i+6]) return true;
+            }
+            
+            // 대각선 체크
+            if (grid[0] && grid[4] && grid[8]) return true;
+            if (grid[2] && grid[4] && grid[6]) return true;
+            
+            return false;
+        }
+        
+        function checkBingo() {
+            if (checkBingoComplete()) {
+                alert('🎉 빙고 완성! 관리자에게 알려주세요!');
+                
+                // Firebase에 빙고 완성 알림
+                if (sessionId) {
+                    const database = firebase.database();
+                    database.ref(`sessions/${sessionId}/bingoComplete`).push({
+                        team: state.team,
+                        codename: state.codename,
+                        timestamp: Date.now()
+                    });
+                }
+            }
+        }
+
+        // ========================================
+        // M2: 프로파일링 퀴즈
+        // ========================================
+        
+        function submitAnswer() {
+            const answer = document.getElementById('answerInput').value.trim();
+            if (!answer) {
+                alert('답안을 입력해주세요!');
+                return;
+            }
+            
+            console.log('📝 답안 제출:', answer);
+            alert('답안이 제출되었습니다!');
+            document.getElementById('answerInput').value = '';
+        }
+
+        // ========================================
+        // M5: 타인 소개 투표
+        // ========================================
+        
+        function vote(team) {
+            if (!state.team) {
+                alert('먼저 자신의 팀을 선택해주세요!');
+                return;
+            }
+            
+            if (state.team === team) {
+                alert('자신의 팀에는 투표할 수 없습니다!');
+                return;
+            }
+            
+            const teams = {
+                fire: 'FIRE 팀',
+                water: 'WATER 팀',
+                earth: 'EARTH 팀',
+                air: 'AIR 팀'
+            };
+            
+            if (confirm(`${teams[team]}에 투표하시겠습니까?`)) {
+                console.log('🗳️ 투표:', team);
+                alert('투표가 완료되었습니다!');
+                
+                // Firebase에 투표 저장
+                if (sessionId) {
+                    const database = firebase.database();
+                    database.ref(`sessions/${sessionId}/votes`).push({
+                        voter: state.team,
+                        votedFor: team,
+                        timestamp: Date.now()
+                    });
+                }
+            }
+        }
+
+        // ========================================
+        // 사용자 설정
+        // ========================================
+        
+        document.getElementById('codename').addEventListener('change', function() {
+            state.codename = this.value.trim();
+            console.log('👤 코드네임:', state.codename);
+        });
+        
+        document.getElementById('teamSelect').addEventListener('change', function() {
+            state.team = this.value;
+            console.log('👥 팀 선택:', state.team);
+        });
+
+        // ========================================
+        // 초기화
+        // ========================================
+        
+        window.addEventListener('load', () => {
+            console.log('✅ 참가자 앱 초기화 완료');
+            
+            // 세션 ID 확인
+            if (sessionId) {
+                console.log('🔗 세션 ID:', sessionId);
+            }
+        });
+    </script>
+
+<script>
+// ========================================
+// Firebase 실시간 동기화 (참가자)
+// ========================================
+
+// URL에서 세션 ID 가져오기
+const urlParams = new URLSearchParams(window.location.search);
+const sessionId = urlParams.get('session');
+
+if (!sessionId) {
+    alert('⚠️ 세션 ID가 없습니다!\n\n관리자가 제공한 QR 코드를 다시 스캔해주세요.');
+} else {
+    console.log('🔥 세션 접속:', sessionId);
+    
+    const database = firebase.database();
+    const sessionRef = database.ref('sessions/' + sessionId);
+    
+    // 실시간 점수 리스너
+    sessionRef.child('scores').on('value', (snapshot) => {
+        const scores = snapshot.val();
+        if (scores) {
+            console.log('📊 점수 업데이트:', scores);
+            
+            // UI 업데이트
+            if (document.getElementById('fireScore')) {
+                document.getElementById('fireScore').textContent = scores.fire;
+            }
+            if (document.getElementById('waterScore')) {
+                document.getElementById('waterScore').textContent = scores.water;
+            }
+            if (document.getElementById('earthScore')) {
+                document.getElementById('earthScore').textContent = scores.earth;
+            }
+            if (document.getElementById('airScore')) {
+                document.getElementById('airScore').textContent = scores.air;
+            }
+        }
+    });
+    
+    // 현재 미션 리스너
+    sessionRef.child('currentMission').on('value', (snapshot) => {
+        const missionId = snapshot.val();
+        if (missionId) {
+            console.log('🎯 미션 변경:', missionId);
+            
+            // 미션 화면 전환 (기존 함수 활용)
+            if (window.showMission) {
+                window.showMission(missionId);
+            }
+        }
+    });
+    
+    // 연결 상태 모니터링
+    const connectedRef = database.ref('.info/connected');
+    connectedRef.on('value', (snapshot) => {
+        if (snapshot.val() === true) {
+            console.log('✅ Firebase 연결됨');
+        } else {
+            console.log('❌ Firebase 연결 끊김');
+        }
+    });
+}
+</script>
+
+</body>
+</html>
+</body>
+</html>
